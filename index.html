@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 21st Birthday, Smriti ✨</title>
+  <meta name="description" content="A 3D interactive midnight surprise coded just for Smriti (Hina / Rozy) — Born 15 Dec 2005." />
+  <meta property="og:title" content="For Smriti — 15·12·2005 ✨" />
+  <meta property="og:description" content="Tap to unlock your 21st birthday surprise." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Live 4K Animated Video Background -->
+  <video class="bg-video" autoplay muted loop playsinline aria-hidden="true">
+    <source src="assets/bg-video.mp4" type="video/mp4" />
+  </video>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <!-- 3D Parallax Starfield & Confetti Canvases -->
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="smoke-overlay" class="smoke-overlay hidden" aria-hidden="true">
+    <div class="smoke-cloud s1"></div>
+    <div class="smoke-cloud s2"></div>
+    <div class="smoke-cloud s3"></div>
+  </div>
+  <div id="scroll-toast" class="scroll-toast" aria-live="polite"></div>
+
+  <!-- Local audio element -->
+  <audio id="ghost-audio" src="Ghost - Justin Bieber.mp3" loop preload="auto"></audio>
+
+  <!-- Top Floating Header -->
+  <header class="topbar" id="topbar">
+    <div class="brand">
+      <span class="brand-text">Rozy 💜</span>
+    </div>
+    <div class="topbar-actions">
+      <span class="alert-21-pill">🚨 Alert: It's Her 21st! 🎂</span>
+      <button type="button" class="pill-btn" id="music-toggle-btn" aria-label="Toggle Ghost audio">
+        <span id="music-icon">🎵</span>
+        <span id="music-label">Ghost</span>
+      </button>
+      <button type="button" class="pill-btn hidden" id="open-studio-btn" aria-label="Open customization studio">
+        ⚙️ Customize
+      </button>
+    </div>
+  </header>
+
+  <!-- GATE SCREEN: 3D Tilt Card + Chibi Hero -->
+  <section class="gate-screen" id="gate-screen" aria-label="Birthday Gate">
+    <div class="gate-card tilt-3d" data-tilt="3">
+      <div class="card-glare" aria-hidden="true"></div>
+
+      <div class="gate-content">
+        <div class="gate-video-circle" title="Hina 🌹">
+          <video class="gate-circle-video" autoplay muted loop playsinline>
+            <source src="assets/our-video.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <p class="eyebrow depth-1">15 · 12 · 2005 → 15 · 12 · 2026</p>
+        <h1 class="gate-title depth-2">
+          For <span class="rose-grad">Smriti</span>
+        </h1>
+        <p class="gate-nicknames depth-1">my favorite Hina &amp; Rozy 🌹</p>
+
+        <div class="countdown-box depth-1" id="countdown-box" aria-live="polite">
+          <p class="countdown-label" id="countdown-label">Counting down to your 21st midnight</p>
+          <div class="countdown-grid" id="countdown-grid">
+            <div class="time-cell"><span id="cd-hours">00</span><small>hrs</small></div>
+            <div class="time-sep">:</div>
+            <div class="time-cell"><span id="cd-mins">00</span><small>min</small></div>
+            <div class="time-sep">:</div>
+            <div class="time-cell"><span id="cd-secs">00</span><small>sec</small></div>
+          </div>
+        </div>
+
+        <button type="button" class="primary-btn pulse-btn depth-2" id="enter-btn">
+          ✨ Open Your 21st Surprise
+        </button>
+        <p class="gate-hint" id="gate-hint">Turn your sound on — Ghost by Justin Bieber is queued for you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN EXPERIENCE -->
+  <main class="main-wrap hidden" id="main-experience">
+    <!-- FIRST: Birthday Wish Video (Watch or Skip) -->
+    <section class="glass-card reveal-on-scroll" id="stage-video">
+      <h3 class="section-title">A Birthday Wish For You 🎥💜</h3>
+      <p class="section-desc">Watch my birthday wish first — or tap Skip / Continue whenever you're ready!</p>
+
+      <div class="video-frame" id="our-video-frame">
+        <video id="our-video-player" class="our-video" controls playsinline preload="metadata" src="assets/birthday%20wish%20.mp4"></video>
+        <div class="video-placeholder hidden" id="our-video-placeholder">
+          <p>Save your birthday wish video as <code>assets/birthday wish .mp4</code> or upload it below:</p>
+        </div>
+      </div>
+
+      <div class="cake-controls" style="margin-top: 16px;">
+        <button type="button" class="primary-btn small-btn" id="skip-video-btn">
+          ✨ Continue / Skip →
+        </button>
+        <span id="video-upload-row">
+          <label for="our-video-input" class="ghost-btn small-btn file-btn">
+            🎬 Change Video
+          </label>
+          <input type="file" id="our-video-input" accept="video/*" hidden />
+        </span>
+      </div>
+    </section>
+
+    <div id="after-video-stages" class="unlocked-stages hidden">
+    <!-- Hero + Music Player + Dancing Video Panel Backdrop -->
+    <section class="glass-card hero-card reveal-on-scroll" id="hero-card">
+      <video class="hero-bg-video" autoplay muted loop playsinline preload="auto" src="assets/VID_20261017_204850039.mp4" aria-hidden="true"></video>
+      <div class="hero-bg-scrim" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="hero-top-row">
+          <div class="hero-copy">
+            <h2 class="hero-heading">
+              Happy 21st,<br />
+              <span class="rose-grad" id="display-name">Smriti</span> ✨
+            </h2>
+          </div>
+          <div class="anime-figure-wrap hero-chibi" data-chibi="music" title="Tap me!">
+            <video class="anime-figure hero-circle-video" id="music-chibi-img" autoplay muted loop playsinline src="assets/VID_20261017_204850039.mp4"></video>
+            <span class="chibi-bubble" aria-live="polite">Dancing to Ghost 💃🎧</span>
+          </div>
+        </div>
+
+        <p class="hero-sub">
+          Twenty-one years ago today (<time datetime="2005-12-15">Dec 15, 2005</time>), the world got brighter — and somehow I got lucky enough to call you mine, <span id="display-nick">Hina</span>.
+        </p>
+
+        <!-- Custom 3D Vinyl Player for Justin Bieber - Ghost -->
+        <div class="vinyl-widget" id="vinyl-widget">
+          <div class="vinyl-disc" id="vinyl-disc" aria-hidden="true">
+            <div class="vinyl-center">🌹</div>
+          </div>
+          <div class="vinyl-meta">
+            <div class="vinyl-title">Ghost — Justin Bieber</div>
+            <div class="vinyl-sub" id="audio-status-text">Playing for Rozy • Tap to play / pause</div>
+          </div>
+          <button type="button" class="vinyl-play-btn" id="vinyl-play-btn" aria-label="Play or pause Ghost">
+            ▶
+          </button>
+        </div>
+
+        <!-- Optional Spotify Fallback if local ghost.mp3 is missing -->
+        <div class="spotify-fallback hidden" id="spotify-fallback">
+          <p class="spotify-note">No local <code>ghost.mp3</code> found — stream <strong>Ghost</strong> right here or upload an MP3 in Customize:</p>
+          <iframe
+            style="border-radius: 12px"
+            src="https://open.spotify.com/embed/track/6I3mqTwhRpn34SLVafSH7G?utm_source=generator&theme=0"
+            width="100%"
+            height="152"
+            frameborder="0"
+            allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            title="Justin Bieber - Ghost on Spotify"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 1: Cute Meter Gate (Must reach/pick 100% to unlock next stages) -->
+    <section class="glass-card reveal-on-scroll" id="stage-clearance">
+      <video class="hero-bg-video" autoplay muted loop playsinline preload="auto" src="assets/2nd%20video.mp4" aria-hidden="true"></video>
+      <div class="hero-bg-scrim" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <h3 class="section-title">How much you cute? 💖</h3>
+        <p class="section-desc">Slide to your real cuteness level or pick an option below to continue:</p>
+
+        <div class="clearance-block">
+          <div class="meter-header">
+            <span class="field-label" style="margin: 0;">Cute Meter</span>
+            <strong class="meter-badge" id="beauty-readout">70% — Not working! Move more 😜</strong>
+          </div>
+          <input type="range" id="beauty-slider" min="50" max="100" value="70" class="rose-slider" />
+        </div>
+
+        <div class="clearance-block">
+          <div class="dodge-arena" id="dodge-arena">
+            <button type="button" class="primary-btn small-btn" id="accept-spoil-btn">
+              70% Cute 💖
+            </button>
+            <button type="button" class="ghost-btn small-btn dodge-btn" id="dodge-no-btn">
+              I'm not cute 🙄
+            </button>
+          </div>
+          <p class="clearance-feedback" id="clearance-feedback">70% is not working — slide more or tap 100% Cute 💖</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="unlocked-stages" class="unlocked-stages hidden">
+    <!-- STAGE 2: 3D Interactive 21 Candles Cake -->
+    <section class="glass-card reveal-on-scroll" id="stage-cake">
+      <h3 class="section-title">Blow Out Your 21 Candles 🎂</h3>
+      <p class="section-desc">Move your mouse or drag across the cake to tilt it in 3D, then blow into your mic or tap below!</p>
+
+      <div class="cake-stage" id="cake-stage">
+        <div class="cake-21" id="cake-21">
+          <div class="candles-arc" id="candles-arc" aria-label="21 lit birthday candles">
+            <!-- 21 candles generated via JS -->
+          </div>
+          <div class="cake-topper">21</div>
+          <div class="cake-tier cake-tier-top">
+            <div class="frosting-drip"></div>
+          </div>
+          <div class="cake-tier cake-tier-bottom">
+            <div class="cake-inscription">Smriti · 15.12</div>
+          </div>
+          <div class="cake-plate"></div>
+        </div>
+      </div>
+
+      <div class="cake-controls">
+        <button type="button" class="primary-btn small-btn" id="light-cake-btn">🔥 Light Up 21 Candles</button>
+        <button type="button" class="primary-btn small-btn hidden" id="mic-blow-btn">🎙️ Blow Using Mic</button>
+        <button type="button" class="ghost-btn small-btn hidden" id="tap-blow-btn">💨 Tap to Blow Candles</button>
+        <button type="button" class="ghost-btn small-btn hidden" id="relight-btn">🕯️ Relight Candles</button>
+      </div>
+      <p class="mic-status" id="mic-status">Use the lighter to light up your 21 candles first 🔥</p>
+    </section>
+
+    <div id="after-cake-stages" class="unlocked-stages hidden">
+    <!-- STAGE 3: 3D Flip Cards — 21 Reasons I Love You -->
+    <section class="glass-card reveal-on-scroll" id="stage-reasons">
+      <h3 class="section-title">Things I Adore About You</h3>
+      <p class="section-desc">Tap any card to flip it in 3D and read your note, Hina ✨</p>
+
+      <div class="reasons-flip-grid" id="reasons-grid">
+        <!-- 21 3D flip cards injected by JS -->
+      </div>
+
+      <div class="reasons-footer">
+        <span id="reasons-progress">0 / 21 flipped</span>
+        <button type="button" class="pill-btn" id="reveal-all-reasons-btn">Flip All ✨</button>
+      </div>
+    </section>
+
+    <!-- STAGE 4: Tree of Memories (Real Photos + Lightbox) -->
+    <section class="glass-card reveal-on-scroll" id="stage-photos">
+      <h3 class="section-title">Our Tree of Memories 🌳📸</h3>
+      <p class="section-desc">Every branch holds a favorite moment — tap any photo to view it full size.</p>
+
+      <div class="memory-tree" id="polaroid-grid">
+        <!-- Tree tiers rendered by JS -->
+      </div>
+    </section>
+
+    <!-- SPECIAL SPOTLIGHT: Hand-Drawn Pencil Sketch -->
+    <section class="glass-card sketch-spotlight reveal-on-scroll" id="stage-sketch">
+      <h3 class="section-title">Drawn With Love ✏️🖤</h3>
+      <div class="sketch-layout">
+        <div class="sketch-frame-wrap">
+          <div class="sketch-frame">
+            <img src="photos/us/sketch.jpg" alt="Hand-drawn pencil sketch of Smriti" id="sketch-display-img" class="sketch-img" />
+          </div>
+          <button type="button" class="pill-btn sketch-compare-btn" id="toggle-sketch-btn">
+            ✨ Compare Original Photo
+          </button>
+        </div>
+
+        <div class="sketch-story">
+          <p class="sketch-quote">"No curse could ever touch what I drew out of love."</p>
+          <p class="sketch-paragraph">
+            I know people talk about the <em>"artist's curse"</em> — how drawing someone you love is supposedly bad luck. Still, I picked up that pencil anyway, because every single shade and line was just another excuse to admire you a little longer.
+          </p>
+          <p class="sketch-paragraph">
+            Even after almost 6 years together, you're still my favorite muse, my favorite face, and the one person I'd sketch a hundred times over without ever fearing a thing. Happy 21st, Hina ✏️❤️
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECIAL SPOTLIGHT: Holding Hands Moment -->
+    <section class="glass-card sketch-spotlight reveal-on-scroll" id="stage-handhold">
+      <h3 class="section-title">Right Where You Belong 🤍🫂</h3>
+      <div class="sketch-layout">
+        <div class="sketch-frame-wrap">
+          <div class="sketch-frame">
+            <img src="photos/us/hand-hold.jpg" alt="Smriti holding my arm" id="handhold-display-img" class="sketch-img" style="aspect-ratio: 4 / 3;" />
+          </div>
+        </div>
+
+        <div class="sketch-story">
+          <p class="sketch-quote">"My favorite place in the world is still right here."</p>
+          <p class="sketch-paragraph">
+            This little moment says everything words sometimes can't. The way you hold onto my arm like that makes every crowded room feel quiet, every hard day feel lighter, and every future plan feel worth it.
+          </p>
+          <p class="sketch-paragraph">
+            Almost 6 years later, no matter how much life changes, I never want you to let go of this hold, Rozy. Happy 21st, my safe place 🤍✨
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 5: 3D Opening Envelope + Chibi Love Mascot + Scratch-Off Ticket -->
+    <section class="glass-card reveal-on-scroll" id="stage-letter">
+      <div class="letter-header-row">
+        <div>
+          <h3 class="section-title">A Letter for Your 21st 💌</h3>
+        </div>
+        <div class="anime-figure-wrap letter-chibi" data-chibi="love" title="Tap me!">
+          <img src="assets/anime-love.jpg" alt="Cute anime girl hugging a glowing heart with a love letter" class="anime-figure" />
+          <span class="chibi-bubble" aria-live="polite">Open the letter, Rozy! 💌</span>
+        </div>
+      </div>
+
+      <div class="envelope-wrap" id="envelope-wrap">
+        <button type="button" class="envelope-3d" id="envelope-btn" aria-expanded="false">
+          <div class="envelope-flap"></div>
+          <div class="envelope-body">
+            <div class="wax-seal">🌹</div>
+            <div class="envelope-prompt">Tap to Break the Seal &amp; Read</div>
+            <div class="envelope-sub">To: Smriti (Rozy) · Dec 15, 2026</div>
+          </div>
+        </button>
+
+        <article class="letter-paper hidden" id="letter-paper">
+          <video class="letter-bg-video" autoplay muted loop playsinline aria-hidden="true">
+            <source src="assets/letter-bg.mp4" type="video/mp4" />
+          </video>
+          <div class="letter-bg-scrim" aria-hidden="true"></div>
+          <div class="letter-content">
+            <div class="letter-top-meta">
+              <span class="letter-date">December 15, 2026</span>
+              <span class="letter-pill">6 Years &amp; Counting 🧿</span>
+            </div>
+            <p class="letter-salutation">For my <span id="letter-name">Smriti</span> 🌹</p>
+            <div class="letter-body" id="letter-body"></div>
+            <p class="letter-signoff" id="letter-signoff">Always yours ❤️</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Scratch-off Gift Ticket -->
+      <div class="scratch-section">
+        <h4 class="scratch-heading">🎁 Scratch to Reveal Your Birthday Surprise</h4>
+        <p class="scratch-sub">Rub the rose-gold foil below with your finger or mouse:</p>
+        <div class="scratch-card tilt-3d" data-tilt="5" id="scratch-card">
+          <div class="scratch-reveal-content">
+            <span class="scratch-badge">VIP 21ST TICKET</span>
+            <p class="scratch-gift-text" id="scratch-gift-text">
+              Dinner Date + A Secret Gift Waiting For You Tonight 🌹✨
+            </p>
+          </div>
+          <canvas id="scratch-canvas" width="340" height="140"></canvas>
+        </div>
+        <div class="scratch-actions">
+          <button type="button" class="pill-btn hidden" id="reset-scratch-btn">Reset Foil</button>
+          <a class="wa-btn hidden" id="whatsapp-ticket-btn" target="_blank" rel="noopener noreferrer">
+            💚 Send Ticket on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 6: Mystery Surprise Boxes + WhatsApp Claim -->
+    <section class="glass-card reveal-on-scroll" id="stage-surprises">
+      <h3 class="section-title">Pick Your Birthday Surprises 🎁</h3>
+      <p class="section-desc">Tap any mystery box to reveal what's inside, pick your favorites, and send them straight to me on WhatsApp!</p>
+
+      <div class="surprise-grid" id="surprise-grid">
+        <!-- 6 mystery boxes rendered by JS -->
+      </div>
+
+      <div class="wish-box">
+        <label class="field-label" for="custom-wish-input">✨ Or add your own special birthday wish:</label>
+        <input type="text" id="custom-wish-input" class="wish-input" placeholder="Type anything you want for your 21st, Hina..." />
+      </div>
+
+      <div class="center-row">
+        <button type="button" class="wa-btn large-wa" id="send-surprises-wa-btn">
+          💚 Send My Surprises on WhatsApp
+        </button>
+      </div>
+      <p class="mic-status" id="surprise-status"></p>
+    </section>
+
+    <!-- FINAL CARD: Meet the Creator (Chill Sarcastic Boyfriend Intro & Roast) -->
+    <section class="glass-card sketch-spotlight reveal-on-scroll" id="stage-creator">
+      <h3 class="section-title">Meet the Creator 😎👽</h3>
+      <div class="sketch-layout">
+        <div class="sketch-frame-wrap">
+          <div class="sketch-frame">
+            <img src="photos/us/creator.jpg" alt="The creator (your boyfriend)" id="creator-display-img" class="sketch-img" />
+          </div>
+        </div>
+
+        <div class="sketch-story">
+          <p class="sketch-quote">"Plot twist: this whole website didn't code itself."</p>
+          <p class="sketch-paragraph">
+            Hi, I'm the creator — also known as your boyfriend, full-time unpaid photographer, personal Spotify DJ, and the guy who has somehow survived almost 6 years of your mood swings and stubbornness.
+          </p>
+          <p class="sketch-paragraph">
+            Yes, I chose the green alien filter for my official developer portrait because clearly I'm out of this world (and honestly, only an alien could handle you 24/7). Happy 21st, Smriti — you're welcome for the free website, now go reply on WhatsApp before I start charging rent for living in my head. 😌💚
+          </p>
+        </div>
+      </div>
+    </section>
+    </div>
+    </div>
+    </div>
+
+    <footer class="site-footer">
+      <p>Made with love for <strong>Smriti (Hina / Rozy)</strong> • Born 15 Dec 2005</p>
+    </footer>
+  </main>
+
+  <!-- Full-Screen Photo Lightbox -->
+  <dialog class="lightbox-dialog" id="photo-lightbox" aria-label="Photo preview">
+    <button type="button" class="pill-btn lightbox-close" id="close-lightbox-btn">✕ Close</button>
+    <img src="" alt="" id="lightbox-img" class="lightbox-img" />
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </dialog>
+
+  <!-- CUSTOMIZATION STUDIO MODAL (For You Before Sending) -->
+  <dialog class="studio-dialog" id="studio-dialog" aria-labelledby="studio-title">
+    <div class="studio-inner">
+      <div class="studio-head">
+        <h2 id="studio-title">⚙️ Boyfriend Studio (Customize)</h2>
+        <button type="button" class="pill-btn" id="close-studio-btn">✕ Close</button>
+      </div>
+      <p class="studio-tip">
+        Personalize your letter, gift ticket, audio, and photos. When ready, click <strong>Copy Clean Gift Link</strong> to send her a clean link (with the Customize button hidden!).
+      </p>
+
+      <div class="studio-form">
+        <div class="form-row">
+          <label for="cfg-name">Her Name</label>
+          <input type="text" id="cfg-name" value="Smriti" />
+        </div>
+        <div class="form-row">
+          <label for="cfg-nick">Favorite Nickname</label>
+          <input type="text" id="cfg-nick" value="Hina" />
+        </div>
+        <div class="form-row full">
+          <label for="cfg-signoff">Your Signature / Name</label>
+          <input type="text" id="cfg-signoff" value="Forever yours ❤️" />
+        </div>
+        <div class="form-row full">
+          <label for="cfg-gift">Scratch-Off Gift Reveal Text</label>
+          <input type="text" id="cfg-gift" value="Dinner Date + A Secret Gift Waiting For You Tonight 🌹✨" />
+        </div>
+        <div class="form-row full">
+          <label for="cfg-letter">Love Letter</label>
+          <textarea id="cfg-letter" rows="5"></textarea>
+        </div>
+        <div class="form-row full">
+          <label for="cfg-audio">Upload "Ghost — Justin Bieber" (.mp3) from your device</label>
+          <input type="file" id="cfg-audio" accept="audio/*" />
+          <small id="cfg-audio-hint">Tip: You can also save the file as <code>ghost.mp3</code> right inside this folder before deploying!</small>
+        </div>
+        <div class="form-row full">
+          <label for="cfg-reasons">21 Reasons (one per line)</label>
+          <textarea id="cfg-reasons" rows="6"></textarea>
+        </div>
+      </div>
+
+      <div class="studio-actions">
+        <button type="button" class="primary-btn small-btn" id="save-studio-btn">💾 Save Changes</button>
+        <button type="button" class="ghost-btn small-btn" id="copy-gift-link-btn">🔗 Copy Clean Gift Link</button>
+      </div>
+      <p class="copy-toast" id="copy-toast" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
