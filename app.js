@@ -426,6 +426,7 @@
 
     enterBtn.addEventListener("click", () => {
       clearInterval(timer);
+      document.querySelectorAll(".gate-circle-video").forEach((v) => v.pause());
       gate.classList.add("hidden");
       main.classList.remove("hidden");
       launchConfetti(120);
@@ -1560,8 +1561,26 @@
     }
   }
 
+  function initSmartVideoPlayback() {
+    const bgVideos = document.querySelectorAll(".hero-bg-video, .letter-bg-video");
+    if (!bgVideos.length) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          const v = e.target;
+          v.muted = true;
+          if (e.isIntersecting) v.play().catch(() => {});
+          else v.pause();
+        });
+      },
+      { threshold: 0.05 }
+    );
+    bgVideos.forEach((v) => obs.observe(v));
+  }
+
   // --- Boot ---
   initStarfield();
+  initSmartVideoPlayback();
   init3DTilt();
   initAnimeChibis();
   const audioCtrl = initAudio();
