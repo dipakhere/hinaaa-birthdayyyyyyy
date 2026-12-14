@@ -972,7 +972,6 @@
         cap.textContent = item.caption || "Favorite moment";
 
         card.append(frame, cap);
-        attachTilt3D(card, 18, 0);
 
         card.addEventListener("pointerenter", (e) => {
           if (e.pointerType === "mouse") spawnButterflies(e.clientX, e.clientY, 2);
@@ -1569,19 +1568,37 @@
 
   function initSmartVideoPlayback() {
     const bgVideos = document.querySelectorAll(".hero-bg-video, .letter-bg-video");
-    if (!bgVideos.length) return;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          const v = e.target;
-          v.muted = true;
-          if (e.isIntersecting) v.play().catch(() => {});
-          else v.pause();
-        });
-      },
-      { threshold: 0.05 }
-    );
-    bgVideos.forEach((v) => obs.observe(v));
+    if (bgVideos.length) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            const v = e.target;
+            v.muted = true;
+            if (e.isIntersecting) v.play().catch(() => {});
+            else v.pause();
+          });
+        },
+        { threshold: 0.05 }
+      );
+      bgVideos.forEach((v) => obs.observe(v));
+    }
+
+    // Pause the heavy 4K wallpaper video briefly while actively scrolling so laptop scrolling stays 60fps
+    const mainBgVideo = document.querySelector(".bg-video");
+    if (mainBgVideo) {
+      let scrollResumeTimer = null;
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (!mainBgVideo.paused) mainBgVideo.pause();
+          clearTimeout(scrollResumeTimer);
+          scrollResumeTimer = setTimeout(() => {
+            mainBgVideo.play().catch(() => {});
+          }, 180);
+        },
+        { passive: true }
+      );
+    }
   }
 
   // --- Boot ---

@@ -621,6 +621,8 @@ body {
   box-shadow:
     0 20px 44px rgba(0, 0, 0, 0.44),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
 }
 
 @media (max-width: 560px) {
@@ -1396,9 +1398,10 @@ body {
 }
 
 .polaroid-card:hover {
+  transform: translateY(-6px) scale(1.05);
   box-shadow:
-    0 28px 56px rgba(255, 107, 157, 0.35),
-    0 0 24px rgba(247, 212, 156, 0.25);
+    0 22px 42px rgba(255, 107, 157, 0.32),
+    0 0 18px rgba(247, 212, 156, 0.22);
 }
 
 .polaroid-frame {
