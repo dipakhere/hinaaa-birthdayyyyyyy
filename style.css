@@ -2092,6 +2092,13 @@ body {
   }
 }
 
+@media (max-width: 768px) {
+  .bg-video,
+  #starfield-canvas {
+    display: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

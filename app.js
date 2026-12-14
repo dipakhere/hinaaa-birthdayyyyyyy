@@ -210,6 +210,7 @@
 
   // --- 3D Parallax Starfield & Floating Rose Petals ---
   function initStarfield() {
+    if (window.innerWidth <= 768) return;
     const canvas = $("starfield-canvas");
     const ctx = canvas.getContext("2d");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1578,14 +1579,14 @@
             else v.pause();
           });
         },
-        { threshold: 0.05 }
+        { threshold: 0.35 }
       );
       bgVideos.forEach((v) => obs.observe(v));
     }
 
     // Pause the heavy 4K wallpaper video briefly while actively scrolling so laptop scrolling stays 60fps
     const mainBgVideo = document.querySelector(".bg-video");
-    if (mainBgVideo) {
+    if (mainBgVideo && window.innerWidth > 768) {
       let scrollResumeTimer = null;
       window.addEventListener(
         "scroll",
