@@ -226,7 +226,7 @@
     function resize() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      const count = Math.min(115, Math.floor((canvas.width * canvas.height) / 11500));
+      const count = Math.min(48, Math.floor((canvas.width * canvas.height) / 26000));
       stars = Array.from({ length: count }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
@@ -236,7 +236,7 @@
         speed: (Math.random() - 0.5) * 0.015
       }));
 
-      petals = Array.from({ length: 14 }, () => ({
+      petals = Array.from({ length: 8 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
         size: 4 + Math.random() * 5,
@@ -246,7 +246,13 @@
       }));
     }
 
+    let skipFrame = false;
     function draw() {
+      skipFrame = !skipFrame;
+      if (skipFrame) {
+        if (!reduced) requestAnimationFrame(draw);
+        return;
+      }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       for (const s of stars) {
