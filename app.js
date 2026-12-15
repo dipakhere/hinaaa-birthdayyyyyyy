@@ -368,6 +368,8 @@
     function syncAudioUI() {
       vinylDisc.classList.toggle("spinning", isPlaying);
       if (musicChibi) musicChibi.classList.toggle("bopping", isPlaying);
+      const eq = $("eq-bars");
+      if (eq) eq.classList.toggle("playing", isPlaying);
       playBtn.textContent = isPlaying ? "❚❚" : "▶";
       $("music-icon").textContent = isPlaying ? "🔊" : "🎵";
       statusText.textContent = isPlaying
@@ -1595,6 +1597,30 @@
           scrollResumeTimer = setTimeout(() => {
             mainBgVideo.play().catch(() => {});
           }, 180);
+        },
+        { passive: true }
+      );
+    }
+    // 2026 Scroll Progress Bar & Ambient Cursor Glow
+    const progressEl = $("scroll-progress");
+    const glowEl = $("cursor-glow");
+    if (progressEl) {
+      window.addEventListener(
+        "scroll",
+        () => {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
+          progressEl.style.width = `${pct.toFixed(1)}%`;
+        },
+        { passive: true }
+      );
+    }
+    if (glowEl) {
+      window.addEventListener(
+        "pointermove",
+        (e) => {
+          glowEl.style.setProperty("--mx", `${e.clientX}px`);
+          glowEl.style.setProperty("--my", `${e.clientY}px`);
         },
         { passive: true }
       );

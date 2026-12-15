@@ -14,13 +14,18 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- 2026 Scroll Progress Bar & Cursor Ambient Spotlight -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+
   <!-- Live 4K Animated Video Background -->
   <video class="bg-video" autoplay muted loop playsinline aria-hidden="true">
     <source src="assets/bg-video.mp4" type="video/mp4" />
   </video>
   <div class="bg-overlay" aria-hidden="true"></div>
 
-  <!-- 3D Parallax Starfield & Confetti Canvases -->
+  <!-- Real WebGL 3D Interactive Scene + Starfield & Confetti Canvases -->
+  <canvas id="webgl-scene" aria-hidden="true"></canvas>
   <canvas id="starfield-canvas" aria-hidden="true"></canvas>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
   <div id="smoke-overlay" class="smoke-overlay hidden" aria-hidden="true">
@@ -146,6 +151,9 @@
           <div class="vinyl-meta">
             <div class="vinyl-title">Ghost — Justin Bieber</div>
             <div class="vinyl-sub" id="audio-status-text">Playing for Rozy • Tap to play / pause</div>
+          </div>
+          <div class="eq-bars" id="eq-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
           </div>
           <button type="button" class="vinyl-play-btn" id="vinyl-play-btn" aria-label="Play or pause Ghost">
             ▶
@@ -477,5 +485,6 @@
   </dialog>
 
   <script src="app.js"></script>
+  <script type="module" src="scene3d.js"></script>
 </body>
 </html>
